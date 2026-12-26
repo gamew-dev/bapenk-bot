@@ -70,11 +70,7 @@ func executeRule(s *discordgo.Session, m *discordgo.MessageCreate, rule *Rule) {
 }
 
 func handlePing(s *discordgo.Session, m *discordgo.MessageCreate) {
-	createdAt, err := discordgo.SnowflakeTimestamp(m.ID)
-	var latencyMs int64
-	if err == nil {
-		latencyMs = time.Since(createdAt).Milliseconds()
-	}
+	latencyMs := time.Since(m.Timestamp).Milliseconds()
 
 	status := "Nice! <a:lic:884363894519394304>"
 	if latencyMs > 500 {

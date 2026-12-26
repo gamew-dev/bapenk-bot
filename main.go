@@ -5,6 +5,7 @@ import (
 	"os"
 	"os/signal"
 	"syscall"
+	"time"
 
 	"gopenk/internal/commands"
 	"gopenk/internal/core"
@@ -12,6 +13,9 @@ import (
 )
 
 func main() {
+	// server bisa UTC, hari & jam bot harus ikut WIB
+	time.Local = time.FixedZone("WIB", 7*60*60)
+
 	cfg, err := core.LoadConfig()
 	if err != nil {
 		log.Fatalf("gagal load config: %v", err)

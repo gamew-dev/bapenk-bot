@@ -11,5 +11,9 @@ func handleSay(s *discordgo.Session, m *discordgo.MessageCreate) {
 	if text == "" {
 		text = ".say"
 	}
-	_, _ = s.ChannelMessageSend(m.ChannelID, text)
+	_, _ = s.ChannelMessageSendComplex(m.ChannelID, &discordgo.MessageSend{
+		Content: text,
+		// kosong = @everyone/role/user ga ke-ping
+		AllowedMentions: &discordgo.MessageAllowedMentions{},
+	})
 }
