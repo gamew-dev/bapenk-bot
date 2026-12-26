@@ -17,9 +17,7 @@ func main() {
 		log.Fatalf("gagal load config: %v", err)
 	}
 
-	cmdRouter := commands.NewRouter(cfg)
-
-	bot, err := core.NewBot(cfg, cmdRouter.Handle, responds.Handle)
+	bot, err := core.NewBot(cfg, commands.Handle, responds.Handle)
 	if err != nil {
 		log.Fatalf("eror: %v", err)
 	}
