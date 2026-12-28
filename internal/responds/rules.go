@@ -6,7 +6,12 @@ type Rule struct {
 	Keywords []string
 	// bisa make "{user}" placeholder
 	Replies []string
-	Reactions []string
+
+	// jawaban khusus klo make ni
+	UserReplies map[string][]string
+	
+	// emot
+	Reactions   []string
 	
 	// hapus pesan ori?
 	DeleteOriginal bool
@@ -16,7 +21,7 @@ type Rule struct {
 
 // single registry
 var responseRules = []Rule{
-	// --- Greetings ---
+	// greet
 	{
 		Keywords: []string{
 			"pagi","pgi", 
@@ -31,6 +36,8 @@ var responseRules = []Rule{
 		},
 		SundayReminder: true,
 	},
+
+	//siang
 	{
 		Keywords: []string{
 			"siang", "siagn", 
@@ -44,6 +51,8 @@ var responseRules = []Rule{
 		},
 		SundayReminder: true,
 	},
+
+	//sore
 	{
 		Keywords: []string{
 			"sore", "sre", 
@@ -58,6 +67,8 @@ var responseRules = []Rule{
 		},
 		SundayReminder: true,
 	},
+
+	//malam
 	{
 		Keywords: []string{
 			"malam", "malem", "mlm", "mlam", 
@@ -70,6 +81,8 @@ var responseRules = []Rule{
 		},
 		SundayReminder: true,
 	},
+
+	//turu
 	{
 		Keywords: []string{
 			"bobok", "turu", 
@@ -89,7 +102,7 @@ var responseRules = []Rule{
 		SundayReminder: true,
 	},
 
-	// --- Triggers & Memes ---
+	//meme general
 	{
 		Keywords: []string{"no memes in general"},
 		Replies: []string{
@@ -98,6 +111,8 @@ var responseRules = []Rule{
 			"pindah ke channel meme sono",
 		},
 	},
+
+	//gtw
 	{
 		Keywords: []string{
 			"gtw", "gatau", "entah", 
@@ -111,6 +126,8 @@ var responseRules = []Rule{
 		},
 		SundayReminder: true,
 	},
+
+	//sepi
 	{
 		Keywords: []string{
 			"sfi", "spi",
@@ -122,8 +139,14 @@ var responseRules = []Rule{
 			"apaan nih panggil-panggil",
 			"turu",
 		},
+		// klo pmimir yg ngirim ntr make pmimirReplies
+		UserReplies: map[string][]string{
+			pmimirID: pmimirReplies,
+		},
 		SundayReminder: true,
 	},
+
+	//lic
 	{
 		Keywords: []string{"lic"},
 		Replies: []string{
@@ -132,6 +155,8 @@ var responseRules = []Rule{
 		},
 		DeleteOriginal: true,
 	},
+
+	//mabar
 	{
 		Keywords: []string{
 			"tumben g mabaw", "tumben g wabam", 
@@ -148,16 +173,42 @@ var responseRules = []Rule{
 		},
 	},
 
-	// --- Custom Emoji Triggers & Reactions ---
+	//idk
+	{
+		Keywords:  []string{
+			"p", "pp", "ppp", "peh", "pe",
+			"woi", "woy", "woe",
+			"halo", "hi", "hai",
+			"punten", "misi", 
+		},
+		Replies: []string{
+			"<:iyah:944751227273633802>",
+			"<:bobok:1150369686584823819>",
+			"<:arkantol:1119535048115355658>",
+			"<:turu:942197383159222332>",
+			"<:ngopi:887531050899759124>",
+			"<:hah:897643639050731540>",
+			"<:he:888085436948414614>",
+			"<:hmm:959422267236945970>",
+			"<:nyimakae:876109086389862410>",
+			"<:catderp:1321877706605854800>",
+			"<:boba:1172490885292892160>",
+			"<:hadir:947842216620072971>",
+		},
+	},
+
+	//turu
 	{
 		Keywords: []string{"<:turu:942197383159222332>"},
 		Replies: []string{
 			"turu tros",
 			"kakean turu",
-			"bangun woi, udah siang",
+			"bangun woi",
 		},
 		SundayReminder: true,
 	},
+
+	//hehey
 	{
 		Keywords: []string{"<:hehey:887529578397044796>"},
 		Replies: []string{
@@ -167,6 +218,8 @@ var responseRules = []Rule{
 		},
 		SundayReminder: true,
 	},
+
+	//mengsad
 	{
 		Keywords: []string{"<:mengsad:881562924169195550>"},
 		Replies: []string{
@@ -176,10 +229,12 @@ var responseRules = []Rule{
 		},
 		SundayReminder: true,
 	},
+	// ni kekny gada, nth ilang emot ny aja ndatau dri mana
 	{
 		Keywords:  []string{"<:enggak:947350160445407252>"},
 		Reactions: []string{"iyah:944751227273633802", "enggak:947350160445407252"},
 	},
+
 }
 
 // pingReplies holds randomized flavor lines for the "ping" trigger.
@@ -190,4 +245,15 @@ var pingReplies = []string{
 	"Peng",
 	"U-Uh... h-hi",
 	"W-Was I fast enough?",
+}
+
+var pmimirReplies = []string{
+	"https://klipy.com/gifs/malas-1",
+	"ha",
+	"pmmir clek",
+	"orang pake topi bertumpuk 😅",
+	"<:arkantol:1119535048115355658>",
+	"aoa cona",
+	"iyh king 😅",
+	"hooh",
 }
