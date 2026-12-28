@@ -2,6 +2,7 @@ package responds
 
 import (
 	"fmt"
+	"log"
 	"math/rand/v2"
 	"strings"
 	"time"
@@ -10,8 +11,10 @@ import (
 )
 
 const (
-	zakeID  = "619126365785948192"
-	parisID = "695817459206324265"
+	zakeID   = "619126365785948192"
+	parisID  = "695817459206324265"
+	hytrinID = "465096085224947722"
+	pmimirID = "615160869743099914"
 )
 
 var keywordMap = make(map[string]*Rule)
@@ -55,11 +58,18 @@ func executeRule(s *discordgo.Session, m *discordgo.MessageCreate, rule *Rule) {
 	}
 
 	for _, emoji := range rule.Reactions {
-		_ = s.MessageReactionAdd(m.ChannelID, m.ID, emoji)
+		if err := s.MessageReactionAdd(m.ChannelID, m.ID, normalizeReactionEmoji(emoji)); err != nil {
+			log.Printf("failed to add reaction %q: %v", emoji, err)
+		}
 	}
 
-	if len(rule.Replies) > 0 {
-		choice := rule.Replies[rand.IntN(len(rule.Replies))]
+	replies := rule.Replies
+	if custom, ok := rule.UserReplies[m.Author.ID]; ok && len(custom) > 0 {
+		replies = custom
+	}
+
+	if len(replies) > 0 {
+		choice := replies[rand.IntN(len(replies))]
 		reply := strings.ReplaceAll(choice, "{user}", strings.ToLower(m.Author.Username))
 		_, _ = s.ChannelMessageSend(m.ChannelID, reply)
 	}
@@ -91,5 +101,19 @@ func handleTest(s *discordgo.Session, m *discordgo.MessageCreate) {
 		sendSundayReminder(s, m.ChannelID)
 	case zakeID:
 		_, _ = s.ChannelMessageSend(m.ChannelID, "Nggeh ada apa?")
+	case hytrinID:
+		_, _ = s.ChannelMessageSend(m.ChannelID, "https://klipy.com/gifs/godzilla-gojira-2")
 	}
+}
+
+// normalizeReactionEmoji converts Discord message format (<:name:id> or <a:name:id>)
+// to the reaction API format (name:id), leaving unicode emojis unchanged.
+func normalizeReactionEmoji(emoji string) string {
+	if strings.HasPrefix(emoji, "<a:") && strings.HasSuffix(emoji, ">") {
+		return strings.TrimSuffix(strings.TrimPrefix(emoji, "<a:"), ">")
+	}
+	if strings.HasPrefix(emoji, "<:") && strings.HasSuffix(emoji, ">") {
+		return strings.TrimSuffix(strings.TrimPrefix(emoji, "<:"), ">")
+	}
+	return emoji
 }
