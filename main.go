@@ -13,7 +13,7 @@ import (
 )
 
 func main() {
-	// server bisa UTC, hari & jam bot harus ikut WIB
+	// WIB
 	time.Local = time.FixedZone("WIB", 7*60*60)
 
 	cfg, err := core.LoadConfig()
@@ -25,6 +25,8 @@ func main() {
 	if err != nil {
 		log.Fatalf("eror: %v", err)
 	}
+
+	bot.RegisterSlashCommands(commands.SlashCommands, commands.HandleInteraction)
 
 	if err := bot.Start(); err != nil {
 		log.Fatalf("eror start start: %v", err)
