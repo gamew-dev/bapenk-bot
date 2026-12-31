@@ -10,6 +10,7 @@ import (
 // struct config runtime/data
 type Config struct {
 	Token    string
+	GuildID  string
 	Activity string
 }
 
@@ -24,6 +25,7 @@ func LoadConfig() (*Config, error) {
 
 	return &Config{
 		Token:    token,
+		GuildID:  os.Getenv("GUILD_ID"),
 		Activity: "life simulator",
 	}, nil
 }
