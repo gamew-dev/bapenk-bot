@@ -162,6 +162,7 @@ var responseRules = []Rule{
 			"tumben g mabaw", "tumben g wabam", 
 			"wabam g nebmut", "nebmut g wabam",
 			"mabar", "mbr", "mbar", "login",
+			"gin", "lgin", "logn", 
 		},
 		Replies: []string{
 			"iyh <:turu:942197383159222332>",
@@ -194,6 +195,17 @@ var responseRules = []Rule{
 			"<:catderp:1321877706605854800>",
 			"<:boba:1172490885292892160>",
 			"<:hadir:947842216620072971>",
+		},
+	},
+
+	{
+		Keywords:  []string{
+			"ha", "h?",
+		},
+		Replies: []string{
+			"heho",
+			"hihu",
+			"ha",
 		},
 	},
 
